@@ -37,6 +37,7 @@ export interface Quote extends QuoteData {
   payment_method: PaymentMethod | null;
   custom_values: (WorkOrderCustomValueRequest & { field_definition: CustomFieldDefinitionSimpleResponse })[];
   id: number;
+  number: number;
   client_name: string;
   status: QuoteStatus;
   version: number;
@@ -44,6 +45,7 @@ export interface Quote extends QuoteData {
   updated_at: string;
   approved_at: string | null;
   work_order_id: number | null;
+  work_order_number: number | null;
   can_manage: boolean;
   expired: boolean;
   events?: { id: number; action: string; note: string | null; version: number; user_name: string; created_at: string }[];

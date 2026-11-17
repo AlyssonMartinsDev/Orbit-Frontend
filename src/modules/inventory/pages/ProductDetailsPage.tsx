@@ -80,7 +80,7 @@ export function ProductDetailsPage() {
                         <p className="text-sm">Saldo: {quantity(movement.balance_before)} → {quantity(movement.balance_after)} {product.unit}</p>
                         <p className="whitespace-pre-wrap break-words text-sm">{movement.reason}</p>
                         <p className="text-xs text-slate-400">#{movement.id} · {movement.created_by_name}</p>
-                        {movement.source_work_order_id && <p className="break-words text-xs text-blue-200">{movement.source_work_order_exists ? <Link to={`/work-orders/${movement.source_work_order_id}/details`}>OS #{movement.source_work_order_id}</Link> : `OS #${movement.source_work_order_id} (excluída)`} · {movement.source_work_order_title}</p>}
+                        {movement.source_work_order_id && <p className="break-words text-xs text-blue-200">{movement.source_work_order_exists ? <Link to={`/work-orders/${movement.source_work_order_id}/details`}>OS #{movement.source_work_order_number ?? movement.source_work_order_id}</Link> : `OS #${movement.source_work_order_number ?? movement.source_work_order_id} (excluída)`} · {movement.source_work_order_title}</p>}
                     </article>)}
                     <Pagination page={page} totalPages={history.data.total_pages} onChange={setPage} />
                 </>}

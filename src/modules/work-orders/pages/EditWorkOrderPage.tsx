@@ -258,7 +258,7 @@ export function EditWorkOrderPage() {
                             text-[#a7b4c8]
                         "
                     >
-                        #{workOrder.id}
+                        #{workOrder.number}
                     </span>
                     .
                 </p>

@@ -15,6 +15,7 @@ import { WorkOrderPdfExport } from "./WorkOrderPdfExport";
 interface WorkOrderActionsItem {
     include_price?: boolean;
     id: number;
+    number: number;
     title: string;
     client_name: string;
     status_service: WorkOrderStatus;
@@ -94,27 +95,27 @@ function Actions({
     const buttonClass =
         "flex min-h-12 w-full items-center gap-3 rounded-xl border border-[#16345c] px-4 py-3 text-left text-sm text-[#c4cede] hover:bg-[#0a2242] disabled:cursor-not-allowed disabled:opacity-50";
     if (panel === "photos") {
-        return <Modal open title={`Adicionar fotos · OS #${workOrder.id}`} subtitle={workOrder.title} onClose={onClose}>
+        return <Modal open title={`Adicionar fotos · OS #${workOrder.number}`} subtitle={workOrder.title} onClose={onClose}>
             <WorkOrderAttachments orderId={workOrder.id} photoOnly />
             <button type="button" className={`${buttonClass} mt-4`} onClick={() => setPanel("menu")}>Voltar ao menu</button>
         </Modal>;
     }
     if (panel === "payment") {
-        return <Modal open title={`Vincular pagamento · OS #${workOrder.id}`} subtitle={workOrder.title} onClose={onClose}>
+        return <Modal open title={`Vincular pagamento · OS #${workOrder.number}`} subtitle={workOrder.title} onClose={onClose}>
             <WorkOrderPayments orderId={workOrder.id} canceled={workOrder.status_service === "CANCELADO"} onChanged={() => { void onUpdated?.(); }} quick />
             <button type="button" className={`${buttonClass} mt-4`} onClick={() => setPanel("menu")}>Voltar ao menu</button>
         </Modal>;
     }
     if (panel === "pdf") {
-        return <Modal open title={`Exportar PDF · OS #${workOrder.id}`} subtitle="Escolha o documento simples ou selecione as fotos para esta exportação." onClose={onClose}>
-            <WorkOrderPdfExport orderId={workOrder.id} quick />
+        return <Modal open title={`Exportar PDF · OS #${workOrder.number}`} subtitle="Escolha o documento simples ou selecione as fotos para esta exportação." onClose={onClose}>
+            <WorkOrderPdfExport orderId={workOrder.id} orderNumber={workOrder.number} quick />
             <button type="button" className={`${buttonClass} mt-4`} onClick={() => setPanel("menu")}>Voltar ao menu</button>
         </Modal>;
     }
     return (
         <Modal
             open
-            title={`Ordem de Serviço #${workOrder.id}`}
+            title={`Ordem de Serviço #${workOrder.number}`}
             subtitle={`${workOrder.title} • ${workOrder.client_name}`}
             onClose={() => {
                 if (!pending.current) onClose();

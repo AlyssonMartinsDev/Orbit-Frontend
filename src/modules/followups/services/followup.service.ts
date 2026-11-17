@@ -14,6 +14,7 @@ export interface Plan {
 }
 export interface FollowupItem extends Plan {
   id: number;
+  number: number;
   title: string;
   client_name: string;
   assigned_to_name: string | null;

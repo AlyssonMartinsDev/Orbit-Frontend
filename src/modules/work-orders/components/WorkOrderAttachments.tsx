@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ClipboardEvent } from "react";
 import axios from "axios";
-import { Camera, Download, FileText, ImageIcon, Paperclip, Trash2, Upload } from "lucide-react";
+import { AlertTriangle, Camera, Download, FileText, ImageIcon, Paperclip, Trash2, Upload } from "lucide-react";
 import { Modal } from "../../../shared/components/modal";
 import { RequestError } from "../../../shared/components/feedback/RequestError";
 import { useAsyncResource } from "../../../shared/hooks/useAsyncResource";
@@ -21,7 +21,11 @@ export function WorkOrderAttachments({ orderId, photoOnly = false }: { orderId: 
       <h2 className="flex items-center gap-2 text-lg font-semibold text-white"><Paperclip size={22} className="shrink-0 text-blue-400" />{photoOnly ? "Adicionar fotos" : "Fotos e anexos"}</h2>
       {!photoOnly && <button className={buttonClass} disabled={resource.isLoading} onClick={resource.refresh}>Atualizar anexos</button>}
     </div>
-    <p className="mb-5 text-sm text-slate-400">{photoOnly ? "Envie fotos ou cole um print. As imagens ficarão disponíveis nos detalhes completos da OS." : "Registre fotos do serviço e guarde documentos desta ordem. Acesso exclusivo da sua organização."}</p>
+    <p className="mb-3 text-sm text-slate-400">{photoOnly ? "Envie fotos ou cole um print para consultar nos detalhes completos da OS." : "Registre fotos e documentos desta ordem. Acesso exclusivo da sua organização."}</p>
+    <p role="note" className="mb-5 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm leading-5 text-amber-100">
+      <AlertTriangle size={18} className="mt-0.5 shrink-0 text-amber-400" aria-hidden="true" />
+      <span><strong>Armazenamento temporário:</strong> fotos e anexos podem ficar indisponíveis após reinícios ou atualizações do servidor. Guarde uma cópia dos arquivos.</span>
+    </p>
     {resource.error && <RequestError message={resource.error} onRetry={resource.refresh} />}
     {resource.isLoading && <p role="status" className="mb-4 text-sm text-slate-400">Carregando anexos…</p>}
     {resource.data && <AttachmentContent orderId={orderId} data={resource.data} onChanged={resource.refresh} photoOnly={photoOnly} />}
