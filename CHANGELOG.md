@@ -4,6 +4,8 @@ O produto segue a [política de versionamento](VERSIONAMENTO.md). Este arquivo r
 
 ## Não lançado
 
+- Lembretes v1 local: cadastro, cliente opcional, responsável, busca, filtros, edição, adiamento, conclusão/cancelamento e aviso periódico. Controles por usuário/empresa. Não publicado; veja LEMBRETES-LOCAL.md.
+
 - Exportação de OS com escolha entre fotos pequenas (até quatro por página) e uma foto por página, nos detalhes e no menu rápido. Requer backend com suporte a photo_layout; veja EXPORTACAO-PDFS.md.
 
 ## 1.2.0-rc.1 — 2026-10-28

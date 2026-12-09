@@ -707,7 +707,7 @@ export function WorkOrderDetailsPage() {
                                 text-[#3692ff]
                             "
                         >
-                            Ordem de serviço #{workOrder.id}
+                            Ordem de serviço #{workOrder.number}
                         </p>
 
 
@@ -744,10 +744,10 @@ export function WorkOrderDetailsPage() {
                 <div className="mt-5">
                     {workOrder.source_quote_id && (
                         <Link className="mb-4 block text-sm text-blue-300 underline" to={`/quotes/${workOrder.source_quote_id}`}>
-                            Ver orçamento de origem #{workOrder.source_quote_id}
+                            Ver orçamento de origem #{workOrder.source_quote_number ?? workOrder.source_quote_id}
                         </Link>
                     )}
-                    <WorkOrderPdfExport key={`pdf:${workOrder.id}`} orderId={workOrder.id} />
+                    <WorkOrderPdfExport key={`pdf:${workOrder.id}`} orderId={workOrder.id} orderNumber={workOrder.number} />
                     <a href="#anexos" className="mt-3 inline-flex min-h-11 items-center rounded-xl border border-[#24436b] px-4 py-2 text-sm text-blue-200 hover:bg-blue-500/10">
                         Fotos e anexos
                     </a>

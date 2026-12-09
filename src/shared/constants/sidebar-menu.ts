@@ -1,4 +1,5 @@
 import {
+  Bell,
   CalendarClock,
   ClipboardList,
   FileText,
@@ -12,6 +13,7 @@ import {
 import type { SidebarMenuItem } from "../types/sidebar.types";
 
 export const sidebarMenu: SidebarMenuItem[] = [
+  { title: "Lembretes", path: "/reminders", icon: Bell },
   {
     title: "Dashboard",
     path: "/dashboard",

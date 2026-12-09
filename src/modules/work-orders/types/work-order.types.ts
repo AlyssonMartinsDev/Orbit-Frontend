@@ -193,7 +193,9 @@ export interface WorkOrderResponse {
     products_total?: string;
     pricing_version?: number;
     id: number;
+    number: number;
     source_quote_id?: number | null;
+    source_quote_number?: number | null;
 
     client:
     WorkOrderClientResponse;
@@ -242,6 +244,7 @@ export interface WorkOrderListItem {
     payment_details: PaymentDetails | null;
   payment_method: PaymentMethod | null;
     id: number;
+    number: number;
 
     client:
     WorkOrderClientResponse;

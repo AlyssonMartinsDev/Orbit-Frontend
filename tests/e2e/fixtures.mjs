@@ -8,7 +8,7 @@ export const field = {
     created_at: client.created_at, updated_at: client.updated_at,
 };
 export const order = {
-    id: 1, client, title: 'Manutenção de equipamento', description: 'Revisão completa', price: '150.00',
+    id: 1, number: 1, client, title: 'Manutenção de equipamento', description: 'Revisão completa', price: '150.00',
     status_service: 'EM_ANDAMENTO', status_payment: 'PENDENTE', user_id: 1,
     custom_values: [{ id: 1, work_order_id: 1, field_definition: field, value: 'false' }],
     created_at: client.created_at, updated_at: client.updated_at, finished_at: null,

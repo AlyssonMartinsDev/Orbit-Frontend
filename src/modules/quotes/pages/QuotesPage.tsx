@@ -40,12 +40,12 @@ export function QuotesPage() {
       <p className="text-sm text-[#a7b4c8]">{data.total} orçamento(s)</p>
       {data.items.length === 0 && <p>Nenhum orçamento encontrado.</p>}
       <ul className="grid gap-4 lg:grid-cols-2">{data.items.map(quote => <li key={quote.id} className="min-w-0 rounded-xl border border-[#16345c] p-4">
-        <div className="flex flex-wrap justify-between gap-2 text-sm text-blue-200"><span>#{quote.id} · {quoteStatuses[quote.status]}</span>{quote.expired && <span className="text-amber-200">Validade vencida</span>}</div>
+        <div className="flex flex-wrap justify-between gap-2 text-sm text-blue-200"><span>#{quote.number} · {quoteStatuses[quote.status]}</span>{quote.expired && <span className="text-amber-200">Validade vencida</span>}</div>
         <h2 className="mt-3 break-words text-lg font-semibold"><Link className="hover:underline" to={`/quotes/${quote.id}`}>{quote.title}</Link></h2>
         <p className="mt-2 break-words text-sm text-[#a7b4c8]">{quote.client_name}</p>
         <p className="my-3 text-xl font-semibold">{formatCurrency(quote.price)}</p>
         <p className="mb-4 text-sm text-[#a7b4c8]">Validade: {quote.valid_until ? formatDate(quote.valid_until) : "Não definida"}</p>
-        <Link className={secondaryButtonClass} to={`/quotes/${quote.id}`}>Abrir orçamento #{quote.id}</Link>
+        <Link className={secondaryButtonClass} to={`/quotes/${quote.id}`}>Abrir orçamento #{quote.number}</Link>
       </li>)}</ul>
       {data.total_pages > 1 && <nav aria-label="Paginação dos orçamentos" className="flex flex-wrap items-center gap-3">
         <button disabled={filters.page <= 1} className={secondaryButtonClass} onClick={() => setFilters(current => ({ ...current, page: current.page - 1 }))}>Anterior</button>
@@ -90,7 +90,7 @@ function QuoteDetails({ quote, refresh }: { quote: Quote; refresh: () => void })
   const { busy, error, run } = useSettingsMutation();
   return <section className={panelClass}>
     <Link to="/quotes" className="text-sm text-blue-300">← Orçamentos</Link>
-    <header><p className="text-sm text-blue-200">Orçamento #{quote.id} · {quoteStatuses[quote.status]}</p><h1 className="mt-2 break-words text-2xl font-semibold">{quote.title}</h1><p className="mt-2 break-words text-[#a7b4c8]">{quote.client_name}</p></header>
+    <header><p className="text-sm text-blue-200">Orçamento #{quote.number} · {quoteStatuses[quote.status]}</p><h1 className="mt-2 break-words text-2xl font-semibold">{quote.title}</h1><p className="mt-2 break-words text-[#a7b4c8]">{quote.client_name}</p></header>
     {editing ? <QuoteForm quote={quote} onSaved={() => refresh()} onCancel={() => setEditing(false)} /> : <>
       <dl className="grid gap-4 rounded-xl bg-[#010b1b] p-4 sm:grid-cols-3">
         <div><dt className="text-sm text-[#a7b4c8]">Valor do orçamento</dt><dd className="mt-2 text-xl font-semibold">{formatCurrency(quote.price)}</dd></div>
@@ -110,8 +110,8 @@ function QuoteDetails({ quote, refresh }: { quote: Quote; refresh: () => void })
         </div>)}</dl>
       </section>}
       {quote.terms && <div><h2 className="font-semibold">Condições e observações</h2><p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-[#a7b4c8]">{quote.terms}</p></div>}
-      {quote.work_order_id && <Link className={primaryButtonClass} to={`/work-orders/${quote.work_order_id}/details`}>Abrir ordem de serviço #{quote.work_order_id}</Link>}
-      <PdfDownloadButton path={`/quotes/${quote.id}/pdf`} filename={`orcamento-${quote.id}.pdf`} />
+      {quote.work_order_id && <Link className={primaryButtonClass} to={`/work-orders/${quote.work_order_id}/details`}>Abrir ordem de serviço #{quote.work_order_number ?? quote.work_order_id}</Link>}
+      <PdfDownloadButton path={`/quotes/${quote.id}/pdf`} filename={`orcamento-${quote.number}.pdf`} />
       <SaveError message={error} />
       {error && <button className={secondaryButtonClass} onClick={refresh}>Atualizar orçamento</button>}
       {quote.can_manage && <div className="flex flex-col flex-wrap gap-3 sm:flex-row">

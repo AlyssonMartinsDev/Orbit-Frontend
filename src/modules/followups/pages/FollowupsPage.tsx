@@ -40,11 +40,11 @@ export function FollowupsPage() {
       {!data.items.length && <div className="rounded-2xl border border-dashed border-[#24436b] p-8 text-center"><h2 className="font-semibold text-white">Nenhuma ordem neste filtro</h2><p className="mt-2 text-sm text-slate-400">As ordens sem data aparecem em “Sem prazo”. Abra uma OS para definir o planejamento.</p><Link to="/work-orders/create" className={`${buttonClass} mt-5`}>Criar ordem de serviço</Link></div>}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {data.items.map(order => <article key={order.id} className="min-w-0 rounded-2xl border border-[#16345c] bg-[#07182d] p-5">
-          <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-400"><span>OS #{order.id}</span><span>{statuses[order.status_service]}</span></div>
+          <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-400"><span>OS #{order.number}</span><span>{statuses[order.status_service]}</span></div>
           <h2 className="mt-3 break-words text-lg font-semibold text-white">{order.title}</h2><p className="mt-1 break-words text-sm text-slate-400">{order.client_name}</p>
           <div className="my-4 flex flex-wrap gap-2 text-xs">{order.overdue && <span className="rounded-full bg-red-500/10 px-3 py-1 text-red-300">Entrega atrasada</span>}{order.followup_pending && <span className="rounded-full bg-amber-500/10 px-3 py-1 text-amber-300">Retorno pendente</span>}</div>
           <dl className="space-y-2 text-sm"><div><dt className="text-slate-400">Entrega</dt><dd>{formatDate(order.due_on)}</dd></div><div><dt className="text-slate-400">Próximo retorno</dt><dd>{formatDate(order.next_followup_on)}</dd></div><div><dt className="text-slate-400">Responsável</dt><dd className="break-words">{order.assigned_to_name || "Não definido"}</dd></div></dl>
-          <Link aria-label={`Acompanhar OS #${order.id}`} to={`/work-orders/${order.id}/details#acompanhamento`} className={`${buttonClass} mt-5 w-full gap-2`}>Acompanhar OS<ArrowUpRight size={16} /></Link>
+          <Link aria-label={`Acompanhar OS #${order.number}`} to={`/work-orders/${order.id}/details#acompanhamento`} className={`${buttonClass} mt-5 w-full gap-2`}>Acompanhar OS<ArrowUpRight size={16} /></Link>
         </article>)}
       </div>
       {data.total_pages > 1 && <nav aria-label="Paginação dos acompanhamentos" className="mt-6 flex flex-wrap items-center justify-between gap-3"><button className={buttonClass} disabled={page <= 1} onClick={() => setPage(value => value - 1)}>Anterior</button><span className="text-sm">Página {page} de {data.total_pages}</span><button className={buttonClass} disabled={page >= data.total_pages} onClick={() => setPage(value => value + 1)}>Próxima</button></nav>}

@@ -247,6 +247,7 @@ export function WorkOrderTrackingPage() {
             ? {
                 id:
                     selectedWorkOrder.id,
+                number: selectedWorkOrder.number,
 
                 title:
                     selectedWorkOrder.title,
@@ -937,7 +938,7 @@ export function WorkOrderTrackingPage() {
                                                                     text-[#3692ff]
                                                                 "
                                                             >
-                                                                #{workOrder.id}
+                                                                #{workOrder.number}
                                                             </span>
 
                                                         </td>
@@ -1041,7 +1042,7 @@ export function WorkOrderTrackingPage() {
 
                                                             <button
                                                                 type="button"
-                                                                aria-label={`Abrir ações da ordem ${workOrder.id}`}
+                                                                aria-label={`Abrir ações da ordem ${workOrder.number}`}
                                                                 onClick={() =>
                                                                     handleOpenActions(
                                                                         workOrder
@@ -1128,7 +1129,7 @@ export function WorkOrderTrackingPage() {
                                                             text-[#3692ff]
                                                         "
                                                     >
-                                                        #{workOrder.id}
+                                                        #{workOrder.number}
                                                     </span>
 
 
@@ -1162,7 +1163,7 @@ export function WorkOrderTrackingPage() {
 
                                                 <button
                                                     type="button"
-                                                    aria-label={`Abrir ações da ordem ${workOrder.id}`}
+                                                    aria-label={`Abrir ações da ordem ${workOrder.number}`}
                                                     onClick={() =>
                                                         handleOpenActions(
                                                             workOrder

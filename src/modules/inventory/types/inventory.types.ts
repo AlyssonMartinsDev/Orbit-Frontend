@@ -37,6 +37,7 @@ export interface Product extends ProductInput {
 }
 export interface Movement {
     source_work_order_id?: number | null;
+    source_work_order_number?: number | null;
     source_work_order_title?: string | null;
     source_work_order_exists?: boolean;
     id: number;

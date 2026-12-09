@@ -12,21 +12,21 @@ import { AttachmentImage } from "./WorkOrderAttachments";
 
 const buttonClass = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#24436b] px-4 py-2 text-sm text-blue-200 hover:bg-blue-500/10 disabled:opacity-50";
 
-export function WorkOrderPdfExport({ orderId, quick = false }: { orderId: number; quick?: boolean }) {
+export function WorkOrderPdfExport({ orderId, orderNumber, quick = false }: { orderId: number; orderNumber: number; quick?: boolean }) {
   const [open, setOpen] = useState(false);
   return <>
     <div className={quick ? "grid gap-3" : "flex flex-wrap items-start gap-3"}>
-      <PdfDownloadButton path={`/work_orders/${orderId}/pdf`} filename={`ordem-de-servico-${orderId}.pdf`} label={quick ? "Exportar PDF simples" : undefined} className={quick ? `${buttonClass} w-full` : undefined} />
+      <PdfDownloadButton path={`/work_orders/${orderId}/pdf`} filename={`ordem-de-servico-${orderNumber}.pdf`} label={quick ? "Exportar PDF simples" : undefined} className={quick ? `${buttonClass} w-full` : undefined} />
       <button type="button" className={quick ? `${buttonClass} w-full` : buttonClass} onClick={() => setOpen(value => !value)}><Images size={18} />{quick ? "Exportar PDF com fotos" : "Incluir fotos no PDF"}</button>
     </div>
-    {quick && open && <div className="mt-5 border-t border-[#24436b] pt-5"><PhotoSelection key={orderId} orderId={orderId} /></div>}
+    {quick && open && <div className="mt-5 border-t border-[#24436b] pt-5"><PhotoSelection key={orderId} orderId={orderId} orderNumber={orderNumber} /></div>}
     {!quick && open && <Modal open title="Fotos no PDF da ordem" subtitle="Escolha as imagens que deseja incluir ao final do documento." onClose={() => setOpen(false)}>
-      <PhotoSelection key={orderId} orderId={orderId} />
+      <PhotoSelection key={orderId} orderId={orderId} orderNumber={orderNumber} />
     </Modal>}
   </>;
 }
 
-function PhotoSelection({ orderId }: { orderId: number }) {
+function PhotoSelection({ orderId, orderNumber }: { orderId: number; orderNumber: number }) {
   const load = useCallback((signal: AbortSignal) => AttachmentService.list(orderId, signal), [orderId]);
   const resource = useAsyncResource(`pdf-photos:${orderId}`, load);
   const [selected, setSelected] = useState<number[]>([]);
@@ -54,7 +54,7 @@ function PhotoSelection({ orderId }: { orderId: number }) {
       ids.forEach(id => params.append("photo_ids", String(id)));
       const pdf = await fetchPdf(`/work_orders/${orderId}/pdf?${params}`, controller.signal);
       if (!controller.signal.aborted && isCurrentSession(sessionId)) {
-        savePdf(pdf.blob, pdf.filename ?? `ordem-de-servico-${orderId}-com-fotos.pdf`);
+        savePdf(pdf.blob, pdf.filename ?? `ordem-de-servico-${orderNumber}-com-fotos.pdf`);
         setSuccess(true);
       }
     } catch (cause) {

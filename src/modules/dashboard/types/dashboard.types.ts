@@ -33,6 +33,7 @@ export interface DashboardFinancial {
 export interface DashboardRecentWorkOrder {
   include_price: boolean;
   id: number;
+  number: number;
   client_name: string;
   title: string;
   status_service: WorkOrderStatus;
