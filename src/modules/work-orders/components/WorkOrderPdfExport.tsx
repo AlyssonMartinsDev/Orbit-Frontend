@@ -30,6 +30,7 @@ function PhotoSelection({ orderId, orderNumber }: { orderId: number; orderNumber
   const load = useCallback((signal: AbortSignal) => AttachmentService.list(orderId, signal), [orderId]);
   const resource = useAsyncResource(`pdf-photos:${orderId}`, load);
   const [selected, setSelected] = useState<number[]>([]);
+  const [photoLayout, setPhotoLayout] = useState<"compact" | "full_page">("compact");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -49,6 +50,7 @@ function PhotoSelection({ orderId, orderNumber }: { orderId: number; orderNumber
     setBusy(true); setError(null); setSuccess(false);
     try {
       const params = new URLSearchParams();
+      params.set("photo_layout", photoLayout);
       ids.forEach(id => params.append("photo_ids", String(id)));
       const pdf = await fetchPdf(`/work_orders/${orderId}/pdf?${params}`, controller.signal);
       if (!controller.signal.aborted && isCurrentSession(sessionId)) {
@@ -66,12 +68,22 @@ function PhotoSelection({ orderId, orderNumber }: { orderId: number; orderNumber
   }
 
   return <div className="min-w-0">
-    <p className="mb-4 text-sm text-slate-300">As fotos serão reduzidas e compactadas, com até quatro imagens por página. Os anexos salvos na OS permanecem disponíveis na qualidade atual.</p>
+    <p className="mb-4 text-sm text-slate-300">Escolha o formato e as fotos disponíveis que deseja incluir. A exportação preserva a proporção das imagens e não altera os arquivos originais.</p>
     {resource.isLoading && <p role="status" className="text-sm text-slate-400">Carregando fotos…</p>}
     {resource.error && <RequestError message={resource.error} onRetry={resource.refresh} />}
     {!resource.isLoading && resource.data && !photos.length && <p className="text-sm text-slate-300">Esta OS ainda não possui fotos. Adicione imagens em Fotos e anexos. Documentos PDF anexados não entram nesta seleção.</p>}
     {!!photos.length && <fieldset disabled={busy || resource.isLoading} className="min-w-0">
       <legend className="mb-3 text-sm text-slate-300">{ids.length} de {photos.length} foto(s) selecionada(s)</legend>
+      <fieldset className="mb-5 grid min-w-0 gap-3 sm:grid-cols-2">
+        <legend className="mb-2 text-sm font-medium text-slate-200">Formato das fotos</legend>
+        {([
+          { value: "compact", label: "Fotos pequenas", description: "Até quatro fotos por página. PDF mais compacto." },
+          { value: "full_page", label: "Uma foto por página", description: "Imagem grande, sem cortes, ajustada à área útil da folha. Gera mais páginas." },
+        ] as const).map(option => <label key={option.value} className={`flex min-w-0 cursor-pointer items-start gap-3 rounded-xl border p-3 ${photoLayout === option.value ? "border-blue-400 bg-blue-500/10" : "border-[#24436b]"}`}>
+          <input type="radio" name={`photo-layout-${orderId}`} value={option.value} checked={photoLayout === option.value} onChange={() => { setPhotoLayout(option.value); setSuccess(false); setError(null); }} className="mt-0.5 size-5 shrink-0 accent-blue-500" />
+          <span className="min-w-0 text-sm text-slate-200"><span className="block font-medium">{option.label}</span><span className="mt-1 block text-slate-400">{option.description}</span></span>
+        </label>)}
+      </fieldset>
       <div className="mb-4 flex flex-wrap gap-2">
         <button type="button" className={buttonClass} onClick={() => { setSelected(photos.map(item => item.id)); setSuccess(false); }}>Selecionar todas</button>
         <button type="button" className={buttonClass} onClick={() => { setSelected([]); setSuccess(false); }}>Limpar seleção</button>

@@ -1,3 +1,4 @@
+import { ReminderNotice } from "../../modules/reminders/ReminderNotice";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { useNavigation } from "react-router-dom";
@@ -31,6 +32,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                     </div>
                 )}
                 <div className="mx-auto w-full min-w-0 max-w-[1600px]">
+                    <ReminderNotice />
                     {children}
                 </div>
             </main>

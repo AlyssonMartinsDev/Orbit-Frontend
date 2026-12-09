@@ -43,6 +43,7 @@ export const router = createBrowserRouter([
             {
                 Component: ProtectedLayout,
                 children: [
+                    { path: "/reminders", lazy: async () => ({ Component: (await import("../../modules/reminders/RemindersPage")).RemindersPage }) },
                     { path: "/inventory", lazy: async () => ({ Component: (await import("../../modules/inventory/pages/InventoryPage")).InventoryPage }) },
                     { path: "/inventory/categories", lazy: async () => ({ Component: (await import("../../modules/inventory/pages/CategoriesPage")).CategoriesPage }) },
                     { path: "/inventory/create", lazy: async () => ({ Component: (await import("../../modules/inventory/pages/ProductFormPage")).ProductFormPage }) },

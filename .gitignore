@@ -26,3 +26,4 @@ dist-ssr
 # Browser test output
 playwright-report/
 test-results/
+test-results-local/
